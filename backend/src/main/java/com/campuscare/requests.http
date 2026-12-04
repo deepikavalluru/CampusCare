@@ -1,0 +1,119 @@
+### Register User
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "abc",
+  "email": "abc@example.com",
+  "password": "12345678",
+  "role": "ADMIN"
+}
+
+### Login User
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@campuscare.com",
+  "password": "deepika123Admin456@"
+}
+
+
+### Staff Creation
+POST http://localhost:8080/api/admin/staff
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NTUyMjk3NSwiZXhwIjoxNzk1NjA5Mzc1fQ.NYRE2i-lkLjhrbV9pQ9CKS-POSARmNqmDXgVX9d2Dv8
+Content-Type: application/json
+
+{
+  "name": "Maintenance Staff",
+  "email": "staff@campuscare.com",
+  "password": "StaffPassword@123"
+}
+
+### Complaint Creation
+POST http://localhost:8080/api/complaints
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTU2MDY1MTMsImV4cCI6MTc5NTY5MjkxM30.ucoxvAyP6u6UF6Dx2ahxFmsfgkzf1tT-P817NjVZeNg
+Content-Type: application/json
+
+{
+  "title": "Wi-Fi not working",
+  "description": "The Wi-Fi connection is unavailable in the computer lab.",
+  "category": "NETWORK_WIFI",
+  "building": "Computer Science Block",
+  "room": "Lab 2"
+}
+
+### Get all Complaints
+GET http://localhost:8080/api/complaints/my
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NTYwNzMwNSwiZXhwIjoxNzk1NjkzNzA1fQ.02T7b87T8PJR1vXfwJyPRZmAd8WCriMCZFS8L8r50_Y
+
+### Get complaint by ID
+GET http://localhost:8080/api/complaints/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTU2MDc1NzQsImV4cCI6MTc5NTY5Mzk3NH0.GKOR8U0KsLoddgu-Kh5PuOUnGps64-bY38-KxfT5aew
+
+### Get complaint History by ID
+GET http://localhost:8080/api/complaints/1/history
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdGFmZkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjMxMzc1NSwiZXhwIjoxNzk2NDAwMTU1fQ.ldLwU3AcJDStoeqkx3vCmjB2zpLv-m-19cWv079ApoI
+
+### Retrieve all Complaints as Admin
+GET http://localhost:8080/api/admin/complaints?status=SUBMITTED&priority=MEDIUM&category=NETWORK_WIFI
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NTYwOTU4NiwiZXhwIjoxNzk1Njk1OTg2fQ.jgIS6xJTFJRNE5DaO8lNMilDKBg_qtt7TxH17Y0mrko
+
+
+### Get complaint by ID As Admin
+GET http://localhost:8080/api/admin/complaints/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NTYxMDI4OCwiZXhwIjoxNzk1Njk2Njg4fQ.YEXZU8lg_zV--HzuxkKUpmkSir6bnYlyxoV2vV4fgHQ
+
+### Change Priority of a Complaint
+PATCH http://localhost:8080/api/admin/complaints/1/priority
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjMxOTUxMywiZXhwIjoxNzk2NDA1OTEzfQ.PKoRTJYUAIxfoLmFps6jdOOfjDqk1TiGLeig2u44q0Y
+Content-Type: application/json
+
+{
+  "priority": "LOW"
+}
+
+### Assign Complaint
+POST http://localhost:8080/api/admin/complaints/1/assign
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjMxOTUxMywiZXhwIjoxNzk2NDA1OTEzfQ.PKoRTJYUAIxfoLmFps6jdOOfjDqk1TiGLeig2u44q0Y
+Content-Type: application/json
+
+{
+  "staffId": 4
+}
+
+
+### Retreive Staff
+GET http://localhost:8080/api/admin/staff
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjE5MTI1NiwiZXhwIjoxNzk2Mjc3NjU2fQ.M3QYs8FTPw3k7G9ZetiBnAnbJCoCfm_Yo_814KtkCao
+
+
+### Retrieve Assigned Complaints
+GET http://localhost:8080/api/staff/complaints
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdGFmZkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjE0MDE5MiwiZXhwIjoxNzk2MjI2NTkyfQ.wvDW9-LRJazI6P4ytAs2tXqfPl8YyCeS_6QOFoA0o88
+
+
+### View an Assigned complaint
+GET http://localhost:8080/api/staff/complaints/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdGFmZkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjE0MDE5MiwiZXhwIjoxNzk2MjI2NTkyfQ.wvDW9-LRJazI6P4ytAs2tXqfPl8YyCeS_6QOFoA0o88
+
+
+### Change Status of a complaint
+PATCH http://localhost:8080/api/staff/complaints/1/status
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJzdGFmZkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjE0MDE5MiwiZXhwIjoxNzk2MjI2NTkyfQ.wvDW9-LRJazI6P4ytAs2tXqfPl8YyCeS_6QOFoA0o88
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS",
+  "remarks": "Started inspecting the Wi-Fi router."
+}
+
+
+### Admin Dashboard
+GET http://localhost:8080/api/admin/dashboard
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBjYW1wdXNjYXJlLmNvbSIsImlhdCI6MTc5NjE5MTI1NiwiZXhwIjoxNzk2Mjc3NjU2fQ.M3QYs8FTPw3k7G9ZetiBnAnbJCoCfm_Yo_814KtkCao
+
+
+### me Route
+GET http://localhost:8080/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhYmNAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTYxOTQwNTYsImV4cCI6MTc5NjI4MDQ1Nn0.TcIpLBYKUs3xFjxon3kuxatpyugebH-5eMfKMCODrsc
