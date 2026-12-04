@@ -33,6 +33,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.List;
 
 
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -128,7 +129,7 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("https://campus-care-two-sigma.vercel.app")
         );
 
         configuration.setAllowedMethods(
@@ -139,7 +140,7 @@ public class SecurityConfig {
                 List.of("Authorization", "Content-Type")
         );
 
-        configuration.setAllowCredentials(false);
+        configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
                 new UrlBasedCorsConfigurationSource();
